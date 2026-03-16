@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Angeles · March 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f2ebe0;
+  --card: #faf6ef;
+  --white: #ffffff;
+  --ink: #1e1e1e;
+  --ink2: #5a5248;
+  --ink3: #9a9088;
+  --accent: #bf4e2a;
+  --gold: #c49a44;
+  --blue: #2d6580;
+  --green: #4a8a5a;
+  --purple: #6b4a8a;
+  --rule: rgba(0,0,0,0.09);
+  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+  --legend-bg: #ffffff;
+  --tabs-bg: #ffffff;
+  --fc-bg: #ffffff;
+  --tip-bg: #fff9f2;
+  --tip-color: #5a4020;
+  --tl-thread: #ddd;
+}
+
+html.dark {
+–bg: #161412;
+–card: #1e1a16;
+–white: #242018;
+–ink: #ede8df;
+–ink2: #b0a898;
+–ink3: #7a7268;
+–rule: rgba(255,255,255,0.08);
+–shadow: 0 2px 16px rgba(0,0,0,0.3);
+–legend-bg: #1e1a16;
+–tabs-bg: #1a1612;
+–fc-bg: #1e1a16;
+–tip-bg: #231c12;
+–tip-color: #c8aa80;
+–tl-thread: #333;
+}
+
+/* toggle button */
+.theme-toggle {
+position: fixed;
+top: 14px;
+right: 16px;
+z-index: 999;
+background: rgba(0,0,0,0.18);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+border: 1px solid rgba(255,255,255,0.18);
+border-radius: 100px;
+padding: 6px 13px;
+font-family: ‘Outfit’, sans-serif;
+font-size: 12px;
+font-weight: 500;
+color: white;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 6px;
+transition: background .2s;
+letter-spacing: .3px;
+}
+.theme-toggle:hover { background: rgba(0,0,0,0.32); }
+html.dark .theme-toggle {
+background: rgba(255,255,255,0.1);
+border-color: rgba(255,255,255,0.12);
+}
+.toggle-icon { font-size: 14px; line-height: 1; }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Outfit’, sans-serif;
+background: var(–bg);
+color: var(–ink);
+min-height: 100vh;
+}
+
+/* ── HERO ─────────────────────────────── */
+.hero {
+background: var(–ink);
+color: white;
+padding: 56px 48px 48px;
+position: relative;
+overflow: hidden;
+}
+.hero::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background:
+radial-gradient(ellipse 70% 100% at 105% 50%, rgba(191,78,42,.28) 0%, transparent 60%),
+radial-gradient(ellipse 40% 60% at -5% 80%, rgba(45,101,128,.25) 0%, transparent 55%);
+pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
+.eyebrow {
+font-size: 11px;
+letter-spacing: 3.5px;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 14px;
+font-weight: 500;
+}
+h1 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.4rem, 6vw, 4rem);
+line-height: 1.05;
+font-weight: 600;
+margin-bottom: 14px;
+}
+h1 em { font-style: italic; color: #a8c8d8; }
+.hero-desc {
+font-size: 14px;
+color: rgba(255,255,255,.58);
+line-height: 1.7;
+max-width: 440px;
+}
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.hero-pill {
+background: rgba(255,255,255,.09);
+border: 1px solid rgba(255,255,255,.16);
+border-radius: 100px;
+padding: 5px 14px;
+font-size: 12px;
+color: rgba(255,255,255,.8);
+letter-spacing: .2px;
+}
+
+/* ── CROWD LEGEND ─────────────────────── */
+.legend-bar {
+background: var(–legend-bg);
+border-bottom: 1px solid var(–rule);
+padding: 10px 48px;
+}
+.legend-inner {
+max-width: 860px;
+margin: 0 auto;
+display: flex;
+gap: 20px;
+align-items: center;
+flex-wrap: wrap;
+}
+.legend-label { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(–ink3); margin-right: 4px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(–ink2); }
+.crowd-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.crowd-quiet  { background: #4a8a5a; }
+.crowd-medium { background: #c49a44; }
+.crowd-busy   { background: #bf4e2a; }
+
+/* ── DAY TABS ─────────────────────────── */
+.day-tabs {
+background: var(–tabs-bg);
+border-bottom: 1px solid var(–rule);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+.day-tabs-inner {
+max-width: 860px;
+margin: 0 auto;
+padding: 0 48px;
+display: flex;
+overflow-x: auto;
+scrollbar-width: none;
+}
+.day-tabs-inner::-webkit-scrollbar { display: none; }
+.dtab {
+padding: 14px 16px;
+font-family: ‘Outfit’, sans-serif;
+font-size: 12.5px;
+font-weight: 500;
+background: none;
+border: none;
+border-bottom: 2.5px solid transparent;
+cursor: pointer;
+white-space: nowrap;
+color: var(–ink3);
+transition: color .18s, border-color .18s;
+letter-spacing: .2px;
+}
+.dtab:hover { color: var(–ink); }
+.dtab.active { color: var(–accent); border-bottom-color: var(–accent); }
+
+/* ── MAIN ─────────────────────────────── */
+.main { max-width: 860px; margin: 0 auto; padding: 40px 48px 88px; }
+
+.day-panel { display: none; animation: fadeIn .25s ease; }
+.day-panel.visible { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ── DAY MASTHEAD ─────────────────────── */
+.day-masthead {
+display: grid;
+grid-template-columns: auto 1fr;
+gap: 20px;
+align-items: start;
+margin-bottom: 24px;
+}
+.day-badge {
+background: var(–ink);
+color: white;
+border-radius: 10px;
+width: 60px;
+padding: 10px 0 11px;
+text-align: center;
+flex-shrink: 0;
+}
+.day-badge .wd { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; opacity: .55; }
+.day-badge .num { font-family: ‘Cormorant Garamond’, serif; font-size: 30px; font-weight: 600; line-height: 1; }
+.day-badge .mo { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .55; }
+.day-title-block { padding-top: 3px; }
+.day-title { font-family: ‘Cormorant Garamond’, serif; font-size: 1.65rem; font-weight: 600; color: var(–ink); line-height: 1.15; }
+.day-subtitle { font-size: 13px; color: var(–ink3); margin-top: 5px; line-height: 1.5; }
+.day-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chip { font-size: 11px; padding: 3px 10px; border-radius: 100px; font-weight: 500; letter-spacing: .2px; }
+.chip-school { background: #e6edfd; color: #2d4faa; }
+.chip-food   { background: #fde8e0; color: #a03a18; }
+.chip-arch   { background: #e4f0e6; color: #2d6038; }
+.chip-beach  { background: #dcedf7; color: #1a4f6a; }
+.chip-walk   { background: #ede4f5; color: #5a3278; }
+.chip-drive  { background: #f4ece0; color: #7a4e18; }
+html.dark .chip-school { background: #1e2a4a; color: #8aaae8; }
+html.dark .chip-food   { background: #3a1a10; color: #e08060; }
+html.dark .chip-arch   { background: #122418; color: #70b880; }
+html.dark .chip-beach  { background: #0e2030; color: #60a8cc; }
+html.dark .chip-walk   { background: #221430; color: #a880d0; }
+html.dark .chip-drive  { background: #2a1e0a; color: #c89a50; }
+
+/* ── ZONE BOX ─────────────────────────── */
+.zone-box {
+background: var(–ink);
+color: white;
+border-radius: 10px;
+padding: 15px 20px;
+margin-bottom: 24px;
+font-size: 13px;
+line-height: 1.65;
+position: relative;
+overflow: hidden;
+}
+.zone-box::after {
+content: ‘’;
+position: absolute;
+top: -30px; right: -30px;
+width: 90px; height: 90px;
+border-radius: 50%;
+background: rgba(196,154,68,.15);
+}
+.zone-box strong {
+font-size: 10px;
+letter-spacing: 1.8px;
+text-transform: uppercase;
+color: var(–gold);
+display: block;
+margin-bottom: 5px;
+}
+.zone-box p { color: rgba(255,255,255,.72); position: relative; z-index: 1; }
+
+/* ── SECTION HEADER ───────────────────── */
+.sh {
+display: flex;
+align-items: center;
+gap: 10px;
+margin: 28px 0 14px;
+}
+.sh-line { flex: 1; height: 1px; background: rgba(191,78,42,.18); }
+.sh-text { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(–accent); font-weight: 600; white-space: nowrap; }
+
+/* ── TIMELINE ─────────────────────────── */
+.tl { display: flex; flex-direction: column; }
+.tl-row { display: flex; gap: 0; }
+.tl-time {
+width: 72px;
+min-width: 72px;
+text-align: right;
+padding-right: 14px;
+padding-top: 15px;
+font-size: 11px;
+color: var(–ink3);
+line-height: 1.3;
+letter-spacing: .2px;
+flex-shrink: 0;
+}
+.tl-spine {
+width: 26px;
+min-width: 26px;
+display: flex;
+flex-direction: column;
+align-items: center;
+flex-shrink: 0;
+}
+.tl-dot {
+width: 11px;
+height: 11px;
+border-radius: 50%;
+margin-top: 18px;
+flex-shrink: 0;
+z-index: 1;
+}
+.tl-thread {
+width: 1.5px;
+flex: 1;
+background: var(–tl-thread);
+margin-top: 4px;
+min-height: 16px;
+}
+.tl-row:last-child .tl-thread { display: none; }
+.tl-content { flex: 1; padding: 10px 0 20px 12px; }
+.tl-name { font-weight: 600; font-size: 14px; color: var(–ink); margin-bottom: 5px; }
+.tl-body { font-size: 13px; color: var(–ink2); line-height: 1.65; }
+.tl-body a { color: var(–blue); text-decoration: none; border-bottom: 1px solid rgba(45,101,128,.3); }
+.tl-body a:hover { border-bottom-color: var(–blue); }
+
+/* crowd indicator inline */
+.crowd-tag {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+font-size: 11px;
+padding: 2px 8px;
+border-radius: 100px;
+margin-left: 8px;
+font-weight: 500;
+vertical-align: middle;
+}
+.crowd-tag.quiet  { background: #e6f2e8; color: #2d6038; }
+.crowd-tag.medium { background: #fdf3e0; color: #7a5810; }
+.crowd-tag.busy   { background: #fde8e0; color: #a03a18; }
+
+/* dot types */
+.d-school { background: #3a5fc0; }
+.d-food   { background: var(–accent); }
+.d-arch   { background: var(–green); }
+.d-beach  { background: var(–blue); }
+.d-walk   { background: var(–purple); }
+.d-drive  { background: var(–gold); }
+.d-note   { background: #ccc; }
+
+/* ── TIP ──────────────────────────────── */
+.tip {
+background: var(–tip-bg);
+border-left: 3px solid var(–gold);
+border-radius: 0 8px 8px 0;
+padding: 12px 16px;
+margin: 2px 0 6px 42px;
+font-size: 12.5px;
+color: var(–tip-color);
+line-height: 1.65;
+}
+.tip b {
+display: block;
+font-size: 10px;
+letter-spacing: 1.2px;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 4px;
+}
+
+/* ── FOOD GRID ────────────────────────── */
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 10px; margin: 6px 0 6px 42px; }
+.fc {
+background: var(–fc-bg);
+border: 1px solid var(–rule);
+border-radius: 9px;
+padding: 13px 15px;
+box-shadow: var(–shadow);
+}
+.fc-type { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(–accent); font-weight: 600; margin-bottom: 4px; }
+.fc-name { font-weight: 600; font-size: 13.5px; color: var(–ink); margin-bottom: 5px; }
+.fc-note { font-size: 12.5px; color: var(–ink2); line-height: 1.55; }
+
+/* ── ARCH STRIP ───────────────────────── */
+.arch-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px,1fr)); gap: 10px; margin: 6px 0 6px 42px; }
+.ac {
+background: var(–ink);
+color: white;
+border-radius: 9px;
+padding: 13px 15px;
+}
+.ac-era { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(–gold); font-weight: 600; margin-bottom: 4px; }
+.ac-name { font-weight: 600; font-size: 13px; margin-bottom: 5px; }
+.ac-note { font-size: 12px; color: rgba(255,255,255,.62); line-height: 1.55; }
+
+/* ── PAGE FOOTER NAV ──────────────────── */
+.page-nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 44px;
+padding-top: 22px;
+border-top: 1px solid var(–rule);
+}
+.pnav-btn {
+background: var(–white);
+border: 1px solid var(–rule);
+border-radius: 8px;
+padding: 9px 18px;
+font-family: ‘Outfit’, sans-serif;
+font-size: 13px;
+cursor: pointer;
+color: var(–ink);
+transition: background .15s;
+box-shadow: var(–shadow);
+}
+.pnav-btn:hover { background: var(–bg); }
+.pnav-btn.hidden { visibility: hidden; }
+
+@media (max-width: 600px) {
+.hero, .main { padding-left: 18px; padding-right: 18px; }
+.legend-bar { padding: 10px 18px; }
+.day-tabs-inner { padding: 0 18px; }
+.tl-time { width: 54px; min-width: 54px; }
+.food-grid, .arch-strip { margin-left: 0; }
+.tip { margin-left: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+  <span class="toggle-icon" id="themeIcon">🌙</span>
+  <span id="themeLabel">Dark</span>
+</button>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Los Angeles · March 16–20, 2026</div>
+    <h1>Street Food,<br><em>Big Architecture</em></h1>
+    <p class="hero-desc">Five days based in Long Beach. Each day anchored to one geographic zone. Off-peak timing built in throughout.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">🏠 Long Beach base</span>
+      <span class="hero-pill">🌮 Tacos-first approach</span>
+      <span class="hero-pill">🏛 Architecture walks</span>
+      <span class="hero-pill">⏰ Off-peak timing throughout</span>
+    </div>
+  </div>
+</header>
+
+<div class="legend-bar">
+  <div class="legend-inner">
+    <span class="legend-label">Crowd level</span>
+    <div class="legend-item"><div class="crowd-dot crowd-quiet"></div> Quiet</div>
+    <div class="legend-item"><div class="crowd-dot crowd-medium"></div> Moderate</div>
+    <div class="legend-item"><div class="crowd-dot crowd-busy"></div> Can be busy — timing matters</div>
+  </div>
+</div>
+
+<nav class="day-tabs">
+  <div class="day-tabs-inner">
+    <button class="dtab active"  onclick="goTo(0)">Mon 16 · Arrival</button>
+    <button class="dtab"         onclick="goTo(1)">Tue 17 · Claremont + Oxy</button>
+    <button class="dtab"         onclick="goTo(2)">Wed 18 · Claremont + Westside</button>
+    <button class="dtab"         onclick="goTo(3)">Thu 19 · USC + UCLA + DTLA</button>
+    <button class="dtab"         onclick="goTo(4)">Fri 20 · CMC → San Diego</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ╔══════════════════════════════════╗
+     ║  DAY 0 · MON MAR 16 · ARRIVAL   ║
+     ╚══════════════════════════════════╝ -->
+
+<div class="day-panel visible" id="p0">
+  <div class="day-masthead">
+    <div class="day-badge"><div class="wd">Mon</div><div class="num">16</div><div class="mo">Mar</div></div>
+    <div class="day-title-block">
+      <div class="day-title">Arrival — LAX straight to Venice</div>
+      <div class="day-subtitle">JetBlue B6 223 · JFK 11am → LAX 2:19pm · then PCH south to Long Beach</div>
+      <div class="day-chips">
+        <span class="chip chip-beach">Venice Beach</span>
+        <span class="chip chip-walk">Abbott Kinney</span>
+        <span class="chip chip-food">Gjusta · Tacos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="zone-box">
+    <strong>Geographic logic</strong>
+    <p>LAX is 15 min from Venice. Don't fight traffic going east or south — go straight west, walk the beach, eat, then take PCH south along the coast to Long Beach. Monday afternoon in March the Boardwalk is genuinely quiet. This is the right first impression of California.</p>
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Afternoon · Venice Zone</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">~3:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Gjusta Bakery <span class="crowd-tag quiet">● Quiet</span></div>
+    <div class="tl-body">320 Sunset Ave, Venice. One of the best bakery-delis in LA — smoked fish, excellent coffee, house-baked bread, shakshuka. Grab something to eat and a coffee to walk with. Outdoor seating, relaxed pace. A weekday afternoon is perfect here — the brunch rush is long gone.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">3:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-beach"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Venice Boardwalk walk <span class="crowd-tag quiet">● Quiet Mon PM</span></div>
+    <div class="tl-body">Walk north from the Windward Ave arch toward the skate park and Muscle Beach. Monday at 3:30pm in March is one of the few times this place breathes — you get the full spectacle without the tourist scrum. Let your niece lead. The energy here is unlike anything in New York: street performers, muralists, a genuinely weird mix of people just living their lives outdoors.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">4:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-walk"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Abbott Kinney Boulevard <span class="crowd-tag quiet">● Quiet weekday</span></div>
+    <div class="tl-body">Walk two blocks east to Abbott Kinney — one of the most interesting streets in LA. Independent boutiques, galleries, coffee shops, restaurants. Monday afternoon it's almost entirely locals. This is a good "here's how Angelenos actually live" walk for a 16-year-old figuring out what California means.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">~5:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive PCH south → Long Beach</div>
+    <div class="tl-body">Take Pacific Coast Highway south through Marina del Rey, El Segundo, Manhattan Beach, Hermosa, Redondo. It's a slower drive than the freeway but you're watching the sun drop toward the water the whole time. ~45 min to Long Beach.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">7:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Dinner: Tacos Lionydas, Long Beach <span class="crowd-tag medium">● Line forms ~6:30</span></div>
+    <div class="tl-body">1772 Clark Ave. Opens at 6pm — a proper taco stand, tent on a street corner. The al pastor here is legitimately one of the best in LA County (people drive across the city for it). Get there around opening or by 6:15 before the line builds. $1.50–$2.50 tacos. This is a great first-night local spot — not a tourist destination, just where people in Long Beach eat.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="tip"><b>Crowd note — Venice Boardwalk</b>Weekday afternoons in March are about as quiet as this place gets. Avoid it on weekend mornings (10am–2pm) when it's genuinely packed. If you end up back here later in the week, Thursday evening after 5pm is also fine.</div>
+
+  <div class="page-nav">
+    <button class="pnav-btn hidden">←</button>
+    <button class="pnav-btn" onclick="goTo(1)">Tuesday →</button>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════╗
+     ║  DAY 1 · TUE MAR 17 · CLAREMONT+OXY ║
+     ╚══════════════════════════════════════╝ -->
+
+<div class="day-panel" id="p1">
+  <div class="day-masthead">
+    <div class="day-badge"><div class="wd">Tue</div><div class="num">17</div><div class="mo">Mar</div></div>
+    <div class="day-title-block">
+      <div class="day-title">Scripps + Occidental — East of the City</div>
+      <div class="day-subtitle">Scripps @ 11am · Occidental @ 2:45pm · Eagle Rock evening</div>
+      <div class="day-chips">
+        <span class="chip chip-school">Scripps 11am</span>
+        <span class="chip chip-school">Oxy 2:45pm</span>
+        <span class="chip chip-walk">Eagle Rock</span>
+        <span class="chip chip-food">Tacos + Birria</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="zone-box">
+    <strong>Geographic logic</strong>
+    <p>Long Beach → Claremont is 40 min on the 10 East, no drama. Claremont Village is walkable and quiet on a Tuesday morning. Oxy is 30 min back toward LA in Eagle Rock — a genuinely neighborhood-y college town stretch of Colorado Blvd. End the day there rather than fighting back into the basin.</p>
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Morning · Claremont Village</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">9:00am</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive Long Beach → Claremont (40 min)</div>
+    <div class="tl-body">10 East. Leave by 9 to get coffee in the village before the 11am tour. Tuesday morning traffic eastbound is minimal.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">9:50am</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Coffee: Claremont Village <span class="crowd-tag quiet">● Quiet weekday AM</span></div>
+    <div class="tl-body">The village is a few blocks of walkable shops and cafes directly adjacent to the colleges. <strong>Augie's Coffee</strong> or <strong>The Coffee Bean on Yale</strong> — both are almost empty on a Tuesday morning. Good chance to orient and walk a block before heading to the admissions office.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">11:00am</div>
+  <div class="tl-spine"><div class="tl-dot d-school"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Scripps College Tour</div>
+    <div class="tl-body">Women's college, ~3,100 students across all five Claremont schools. The campus is one of the architectural standouts of the consortium — Spanish Colonial Revival with gorgeous landscaped courtyards, fig trees, and ceramic fountains. After the official tour, walk into the <strong>Motley Coffee House</strong> (student-run, inside the campus) and then stroll west through CMC and Harvey Mudd to get the range of the consortium's five very different cultures in one walk.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">1:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Lunch: Taco stand in the Village or Claremont Packing House <span class="crowd-tag quiet">● Low-key on Tuesdays</span></div>
+    <div class="tl-body">The <strong>Claremont Packing House</strong> is a small food hall a block from campus — several vendors, casual, no lines on weekdays. Or just find the nearest taqueria; Claremont has solid options. Sit outside if the weather cooperates (it will be ~70°F) — eating outside in March is itself a thing to notice.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Afternoon · Eagle Rock</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">2:45pm</div>
+  <div class="tl-spine"><div class="tl-dot d-school"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Occidental College Tour</div>
+    <div class="tl-body">Intimate liberal arts campus (~2,100 students) in the Eagle Rock neighborhood, about 30 min west of Claremont. Beautiful Spanish Colonial Revival buildings — much smaller scale than the Claremont consortium. Obama went here his first two years. The campus sits right in a residential neighborhood, which gives it a very different energy: you walk off campus and immediately you're in someone's neighborhood, not an academic village.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">~4:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-walk"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Walk Colorado Blvd, Eagle Rock <span class="crowd-tag quiet">● Local neighborhood, not touristy</span></div>
+    <div class="tl-body">Eagle Rock is one of LA's best neighborhoods for this age — young, artistic, independent. Walk east on Colorado Blvd from the campus. <strong>Coles Book Exchange</strong> is excellent for browsing. <strong>Proof Bakery</strong> for something sweet. This is what it feels like to be an Oxy student on a Tuesday afternoon — the neighborhood is the campus extension.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">6:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Dinner: Birrieria Nochistlan, Eagle Rock <span class="crowd-tag medium">● Gets busy after 7pm</span></div>
+    <div class="tl-body">4696 Eagle Rock Blvd. One of the best birria spots in LA — proper Zacatecas-style, consommé for dipping, made in-house. Get there at 6:30 before the evening crowd. Quesabirria tacos, consommé on the side, horchata. This is a local institution, not a food-trend spot.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">8:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive back to Long Beach (~30 min)</div>
+    <div class="tl-body">110 South to 710 South. Easy evening drive, light traffic after 7:30pm.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="tip"><b>Claremont tip — walk all five</b>The five Claremont Colleges share a campus and you can walk from Scripps through CMC, Harvey Mudd, Pomona, and Pitzer in about 20 minutes. Each has a totally distinct feel and student culture. You're back Wednesday for Pomona and Pitzer — so use Tuesday to get the lay of the land and Tuesday the vibe comparison starts early.</div>
+
+  <div class="page-nav">
+    <button class="pnav-btn" onclick="goTo(0)">← Monday</button>
+    <button class="pnav-btn" onclick="goTo(2)">Wednesday →</button>
+  </div>
+</div>
+
+<!-- ╔════════════════════════════════════════════╗
+     ║  DAY 2 · WED MAR 18 · CLAREMONT + WESTSIDE ║
+     ╚════════════════════════════════════════════╝ -->
+
+<div class="day-panel" id="p2">
+  <div class="day-masthead">
+    <div class="day-badge"><div class="wd">Wed</div><div class="num">18</div><div class="mo">Mar</div></div>
+    <div class="day-title-block">
+      <div class="day-title">Pomona + Pitzer — then the Beach at Golden Hour</div>
+      <div class="day-subtitle">Pomona @ 9:15am · Pitzer @ 1pm · Santa Monica evening</div>
+      <div class="day-chips">
+        <span class="chip chip-school">Pomona 9:15am</span>
+        <span class="chip chip-school">Pitzer 1pm</span>
+        <span class="chip chip-beach">Santa Monica</span>
+        <span class="chip chip-food">Tacos · Tacos · Tacos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="zone-box">
+    <strong>Geographic logic</strong>
+    <p>School visits done by 3pm. Rather than heading straight back to Long Beach, push west to Santa Monica for the late afternoon. Wednesday at 4–5pm at the pier and beach is the sweet spot — locals walk after work, tourist buses have left, the light is extraordinary. Then PCH south home.</p>
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Morning · Claremont (again)</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">8:00am</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive Long Beach → Claremont (40 min)</div>
+    <div class="tl-body">Early enough to be at Pomona admissions comfortably by 9:15. The 10 East is fine at 8am.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">9:15am</div>
+  <div class="tl-spine"><div class="tl-dot d-school"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Pomona College Tour</div>
+    <div class="tl-body">The flagship of the consortium — best-funded, top-ranked. Academically it punches well above its size (~1,800 undergrads). Pay attention to the art collection: Pomona has major works scattered throughout campus — paintings and sculpture in dorm common rooms, outdoor sculptures by major artists. The Frary Dining Hall has a mural by José Clemente Orozco that's worth finding.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">11:30am</div>
+  <div class="tl-spine"><div class="tl-dot d-walk"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Walk the full consortium — gap time</div>
+    <div class="tl-body">An hour between tours. Walk from Pomona west through CMC and Harvey Mudd all the way to Pitzer — about 15 minutes end to end. Compare what you saw Tuesday at Scripps to what you're seeing today. The five schools are a complete range of personalities in a very small area.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">12:15pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Lunch: Tacos near campus <span class="crowd-tag quiet">● Skip the food hall</span></div>
+    <div class="tl-body">Rather than Packing House at peak lunch, find a taqueria. <strong>La Tapatia</strong> on Indian Hill is a Long Beach local favorite — or ask your host in Long Beach for their pick. Eating at a real taqueria with a few tables and a handwritten menu is the move here, not a food hall.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">1:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-school"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Pitzer College Tour + 2pm Info Session</div>
+    <div class="tl-body">The most progressive of the five — known for its open curriculum (design your own degree, essentially), social justice focus, and a spectacular succulent garden that doubles as an outdoor classroom. Very different feel from Pomona despite being 200 yards away. The info session is worth it for the contrast with the more traditional schools.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Afternoon / Evening · Santa Monica</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">3:15pm</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive Claremont → Santa Monica (~45 min)</div>
+    <div class="tl-body">10 West straight to Lincoln Blvd, north to Ocean Ave. Park at the Santa Monica Pier lot — $3/hour on weekdays, plenty of spaces mid-afternoon.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">4:15pm</div>
+  <div class="tl-spine"><div class="tl-dot d-beach"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Santa Monica Beach walk + Pier <span class="crowd-tag quiet">● Wed 4pm is ideal</span></div>
+    <div class="tl-body">Midweek late afternoon is the absolute best time here. The organized tour buses are gone, the weekend families haven't arrived. Walk down to the sand, take off your shoes, walk to the water. The Pier is worth walking out on — the Pacific Wheel is the only solar-powered Ferris wheel in the world. Then walk north on the beachfront path toward the Annenberg Beach House — the architecture of the bluffs above is worth seeing.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">5:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-walk"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">3rd Street Promenade → Main Street walk <span class="crowd-tag medium">● Moderate Wed evening</span></div>
+    <div class="tl-body">Walk up from Ocean Ave to 3rd Street — outdoor pedestrian mall with good street performers and shops. Then walk south to <strong>Main Street Santa Monica</strong>, which is more independent and local than 3rd Street. Better boutiques, better coffee, better food. A 16-year-old who might end up at UCLA or Oxy would be coming to Main Street on weekends.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">7:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Dinner: Tacos Por Favor, Santa Monica <span class="crowd-tag quiet">● Low key, cash, fast</span></div>
+    <div class="tl-body">1406 Olympic Blvd — a local institution that's been here since 1981. No frills, no tourists, cash preferred, some of the best straightforward Mex food on the Westside. Carne asada plate, beans, rice, fresh tortillas. This is how you eat in Santa Monica without paying $25 for a taco.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">8:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">PCH south → Long Beach</div>
+    <div class="tl-body">~45 min. Night drive down the coast — you'll smell the ocean the whole way.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="tip"><b>Grand Central Market — skip the lunch rush</b>If you want to do Grand Central Market (Thursday's territory), the secret is arriving before 10am when vendors are just setting up and the space feels like a working market rather than a food court. After 11:30am on any weekday it gets loud and crowded fast. Worth noting for Thursday planning.</div>
+
+  <div class="page-nav">
+    <button class="pnav-btn" onclick="goTo(1)">← Tuesday</button>
+    <button class="pnav-btn" onclick="goTo(3)">Thursday →</button>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════╗
+     ║  DAY 3 · THU MAR 19 · USC + UCLA + DTLA  ║
+     ╚══════════════════════════════════════════╝ -->
+
+<div class="day-panel" id="p3">
+  <div class="day-masthead">
+    <div class="day-badge"><div class="wd">Thu</div><div class="num">19</div><div class="mo">Mar</div></div>
+    <div class="day-title-block">
+      <div class="day-title">USC · UCLA · DTLA Architecture Walk</div>
+      <div class="day-subtitle">USC @ 10:45am · UCLA @ 2:45pm · DTLA evening walk</div>
+      <div class="day-chips">
+        <span class="chip chip-school">USC 10:45am</span>
+        <span class="chip chip-school">UCLA 2:45pm</span>
+        <span class="chip chip-arch">DTLA Architecture</span>
+        <span class="chip chip-food">Grand Central · Tacos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="zone-box">
+    <strong>Geographic logic · the big day</strong>
+    <p>This is the most driving-intensive day — USC is near DTLA, UCLA is in Westwood, and Long Beach is south of both. The trick is sequencing: hit Grand Central Market at 9am before USC (they're 10 min apart), then USC, then cruise the 10 West to Westwood for UCLA, then end the day with the DTLA architecture walk as the light gets low. You're driving south on the 110 home by 8pm.</p>
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Morning · DTLA + USC Zone</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">8:30am</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive Long Beach → DTLA (20–25 min)</div>
+    <div class="tl-body">710 North to 110 North. Park near Grand Central Market on Broadway — early morning street parking is usually available.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">9:00am</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Grand Central Market — early <span class="crowd-tag quiet">● 9am is the sweet spot</span></div>
+    <div class="tl-body">317 S Broadway. Get here at 9am sharp. Vendors are just opening, the space still smells like fresh coffee and masa rather than a lunch crowd. The 1917 arcade building is spectacular early — natural light from the skylights, original signage, stallholders setting up. Have breakfast here: <strong>Eggslut</strong> for an egg sandwich, or <strong>DTLA Cheese</strong> for something lighter, or just a coffee and a pan dulce from one of the Mexican vendors who've been here for decades. Leave by 10:15 before the lunch rush builds.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">10:00am</div>
+  <div class="tl-spine"><div class="tl-dot d-arch"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Bradbury Building <span class="crowd-tag quiet">● Nearly empty at 10am weekday</span></div>
+    <div class="tl-body">304 S Broadway — two minutes' walk from Grand Central Market. The ground floor lobby is free and open. This 1893 Romanesque-Victorian atrium is one of the strangest and most beautiful spaces in California: cast iron balconies, glazed tile, open-cage elevators, a five-story skylit well. You can only go one floor up now, but the lobby alone is worth it. At 10am on a Thursday there are almost no tourists — just office workers passing through. Blade Runner was filmed here. Stand in the center and look up.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">10:45am</div>
+  <div class="tl-spine"><div class="tl-dot d-school"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">USC Tour</div>
+    <div class="tl-body">Drive 10 min south to USC's University Park campus. Private research university — very different energy from the Claremont schools. The Romanesque brick campus is beautiful and serious. After the tour, walk past the <strong>School of Architecture</strong> building (Warnecke Hall) — strong architecture program here that your niece might find interesting given what she hears at home about buildings.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Afternoon · Westwood + UCLA</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">12:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive USC → Westwood (~25 min, midday)</div>
+    <div class="tl-body">10 West to 405 North, exit Wilshire. Arrive in Westwood Village — the walkable commercial strip adjacent to UCLA.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">1:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Lunch: Tacos El Pecas, Boyle Heights <span class="crowd-tag medium">● Or eat near Westwood</span></div>
+    <div class="tl-body">Two options: (A) Detour to <strong>Tacos El Pecas</strong> on S Soto St in Boyle Heights on the way from USC to Westwood — this is a genuine Eastside taco stand, truck parked in a lot, some of the best asada and al pastor in the county, opens at 5pm so this only works if you grab food earlier on the route back. Or (B) eat in Westwood Village near UCLA — <strong>Attari Sandwich Shop</strong> (Persian sandwiches, excellent, low-key) or just grab something fast before the tour.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">2:45pm</div>
+  <div class="tl-spine"><div class="tl-dot d-school"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">UCLA Tour</div>
+    <div class="tl-body">One of the most beautiful public university campuses in the country — Romanesque Revival buildings, lush grounds, fountains. After the official tour, walk Bruin Walk, see Powell Library (the reading room is extraordinary), and find Royce Hall. The <strong>Hammer Museum</strong> is free and a two-minute walk from campus — if there's time, 20 minutes in there shows a 16-year-old that UCLA students live next to serious contemporary art.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Evening · DTLA Architecture Walk</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">5:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive UCLA → DTLA (25 min)</div>
+    <div class="tl-body">10 East to the Grand Ave exit. Park in the Music Center garage under the Concert Hall — cheap after 5pm, stays open late.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">5:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-arch"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Walt Disney Concert Hall exterior walk <span class="crowd-tag quiet">● Quiet Thu evening</span></div>
+    <div class="tl-body">Frank Gehry, 2003. The stainless steel exterior is completely free to walk around — and at 5:30pm as the light drops and goes warm, the curved surfaces do something remarkable with color. Walk the full perimeter. Go up the exterior stairs to the rooftop garden (free, open). This is a building designed to be walked around, not just looked at. Your niece has probably never seen architecture quite like this — it's worth talking about what it does and doesn't do.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">6:15pm</div>
+  <div class="tl-spine"><div class="tl-dot d-arch"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Bunker Hill walk: Angels Flight + Grand Park <span class="crowd-tag quiet">● Very quiet Thu PM</span></div>
+    <div class="tl-body"><strong>Angels Flight</strong> is a 298-foot funicular railway from 1901 — still operating, $1 per ride, connects Hill St to Grand Ave. Ride it up or down, then walk through <strong>Grand Park</strong> (the long green median between City Hall and the Music Center). Thursday evening the park is nearly empty and the city hall view is genuinely good. This little walk covers 120 years of LA civic architecture in 20 minutes.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">7:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Dinner: Tacos El Pecas, Boyle Heights <span class="crowd-tag medium">● Opens 5pm, busy by 7:30</span></div>
+    <div class="tl-body">1001 S Soto St — 10 min from DTLA. This is a taco truck parked in a lot in Boyle Heights: al pastor, asada, suadero, buche. $2–3 each. Possibly the best tacos you'll eat on this trip. Get there at 7 before it fills up. Boyle Heights is the heart of Mexican-American LA — walking through this neighborhood even briefly is part of the California education.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">8:15pm</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive Boyle Heights → Long Beach (25 min)</div>
+    <div class="tl-body">710 South. Easy shot. Big day — everyone will sleep well.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="tip"><b>Bradbury Building hours</b>Weekdays the lobby opens at 9am. There's a small gallery in the back. You're technically only allowed on the ground floor, but what you can see from there — the full atrium looking up — is the thing. Saturday hours are shorter (10am–2pm) and it gets more crowded; the Thursday morning window is ideal.</div>
+
+  <div class="page-nav">
+    <button class="pnav-btn" onclick="goTo(2)">← Wednesday</button>
+    <button class="pnav-btn" onclick="goTo(4)">Friday →</button>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════╗
+     ║  DAY 4 · FRI MAR 20 · CMC → SAN DIEGO   ║
+     ╚══════════════════════════════════════════╝ -->
+
+<div class="day-panel" id="p4">
+  <div class="day-masthead">
+    <div class="day-badge"><div class="wd">Fri</div><div class="num">20</div><div class="mo">Mar</div></div>
+    <div class="day-title-block">
+      <div class="day-title">Claremont McKenna — then Drive South</div>
+      <div class="day-subtitle">CMC @ 10am · Drive LA → San Diego PM · First night tacos in SD</div>
+      <div class="day-chips">
+        <span class="chip chip-school">CMC 10am</span>
+        <span class="chip chip-drive">LA → SD</span>
+        <span class="chip chip-food">Tacos El Gordo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="zone-box">
+    <strong>Geographic logic · clean exit</strong>
+    <p>CMC is in Claremont — same route you know well now. Tour done by noon. Don't linger in LA: get on the 15 South by 12:30pm and you're in San Diego by 2–2:30pm, ahead of any Friday afternoon congestion. Check in, rest, then go eat the best tacos of the trip.</p>
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Morning · Claremont</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">8:30am</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive Long Beach → Claremont (40 min)</div>
+    <div class="tl-body">You've done this route three times now. Easy. Pack the car before you leave — you're not coming back to Long Beach.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">10:00am</div>
+  <div class="tl-spine"><div class="tl-dot d-school"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Claremont McKenna College Tour</div>
+    <div class="tl-body">The most policy and economics-oriented of the five Claremont colleges — preppy, ambitious, strong government and international relations programs. The Athenaeum (the on-campus faculty dining hall) brings major public figures to campus for intimate dinners with students throughout the year; it's a genuine selling point. By now your niece has seen all five Claremont schools and can make real comparisons.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">12:00pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Last LA tacos: quick stop en route <span class="crowd-tag quiet">● Whatever's on the way</span></div>
+    <div class="tl-body">Grab tacos in Claremont Village or ask the host for a final Long Beach recommendation before you drove up. This is the last meal in LA — make it count but make it fast.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="sh"><div class="sh-line"></div><div class="sh-text">Afternoon · Drive to San Diego</div><div class="sh-line"></div></div>
+  <div class="tl">
+
+```
+<div class="tl-row">
+  <div class="tl-time">12:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-drive"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Drive: Claremont → San Diego via I-15 (~90 min)</div>
+    <div class="tl-body">The 15 South is faster and more interesting than the 5 — it goes through Temecula wine country and the inland hills before dropping into San Diego from the north. If you want ocean, take the 5 instead for the final stretch through Del Mar and La Jolla. Friday midday traffic is manageable if you leave before 1pm.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">~2:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-note"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Arrive San Diego · check in · decompress</div>
+    <div class="tl-body">Four days, five campuses, a lot of miles. A couple of hours of nothing before dinner is earned. If staying in La Jolla, take a short walk to the coast just to set the tone.</div>
+  </div>
+</div>
+
+<div class="tl-row">
+  <div class="tl-time">6:30pm</div>
+  <div class="tl-spine"><div class="tl-dot d-food"></div><div class="tl-thread"></div></div>
+  <div class="tl-content">
+    <div class="tl-name">Dinner: Tacos El Gordo, Gaslamp <span class="crowd-tag medium">● Go before 7pm</span></div>
+    <div class="tl-body">511 F St, San Diego. This is the destination. Adobada tacos cut fresh from the trompo, handmade tortillas, total organized chaos. Order at different counters for different meats — there's a system, the security guard will explain it. Get there at 6:30 before the Friday night crowd. Budget about $15 for a full meal. After a week of excellent but familiar-format tacos, these hit differently.</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="tip"><b>The LA recap</b>By the time you leave Friday you'll have: walked two different beach neighborhoods, toured five of the Claremont colleges twice, seen USC and UCLA back to back for a clean public/private comparison, walked the Bradbury Building at 10am, and eaten tacos in Long Beach, Eagle Rock, Claremont, Boyle Heights, Santa Monica, and San Diego. That's a genuinely comprehensive Los Angeles — geographically, culturally, and gastronomically.</div>
+
+  <div class="page-nav">
+    <button class="pnav-btn" onclick="goTo(3)">← Thursday</button>
+    <button class="pnav-btn hidden">→</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+const panels = document.querySelectorAll('.day-panel');
+const tabs   = document.querySelectorAll('.dtab');
+
+function goTo(i) {
+  panels.forEach((p,j) => p.classList.toggle('visible', j === i));
+  tabs.forEach((t,j)   => t.classList.toggle('active',  j === i));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Theme toggle ──────────────────────────
+function applyTheme(dark) {
+  document.documentElement.classList.toggle('dark', dark);
+  document.getElementById('themeIcon').textContent  = dark ? '☀️' : '🌙';
+  document.getElementById('themeLabel').textContent = dark ? 'Light' : 'Dark';
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.contains('dark');
+  applyTheme(!isDark);
+  localStorage.setItem('theme', !isDark ? 'dark' : 'light');
+}
+
+// Restore saved preference on load
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') applyTheme(true);
+})();
+</script>
+
+</body>
+</html>
